@@ -1,20 +1,70 @@
 import './style.css'
-import { aboutPage, foundationLogo } from './about.ts'
-import { coreValuesSection } from './coreValues.ts'
-import { contactPage } from './contact.ts'
-import { consultancySection } from './consultancy.ts'
-import { donatePage } from './donate.ts'
-import { leadershipPage } from './leadership.ts'
-import { ourWorkSection } from './ourWork.ts'
-import { programmesSection } from './programmes.ts'
+import aboutPage from './about.html?raw'
+import consultancySection from './consultancy.html?raw'
+import contactPage from './contact.html?raw'
+import coreValuesSection from './coreValues.html?raw'
+import donatePage from './donate.html?raw'
+import leadershipPage from './leadership.html?raw'
+import ourWorkSection from './ourWork.html?raw'
+import programmesSection from './programmes.html?raw'
+import aboutElfImage from '../Images/About ELF.webp'
+import childrensMentorshipImage from '../Images/childrensmentorship.webp'
+import communityImpactImage from '../Images/communitydevptandsocialimpact.jpg'
+import founderImage from '../Images/founder.webp'
+import innovationSkillsImage from '../Images/innovationskillsdevpt.webp'
+import literacyImage from '../Images/kidspainting.webp'
+import talentDevelopmentImage from '../Images/manpaintingsunset.webp'
+import publicSpeakingImage from '../Images/publicspeaking.webp'
+import womensEmpowermentImage from '../Images/womensempowerment.webp'
+import foundationLogo from '../logos/ELF logo.jpeg'
+import atapLogo from '../logos/ATAP logo.webp'
+import atbuLogo from '../logos/atbu logo.jpg'
+import bwsaLogo from '../logos/BWSA logo.webp'
+import dwaLogo from '../logos/DWA logo.jpg'
+import fpbLogo from '../logos/FPB logo.jpg'
+import ithacLogo from '../logos/ITHAC logo.webp'
+import nascomsoftLogo from '../logos/nascomsoft embeded logo.jpg'
+import wakfLogo from '../logos/WAKF logo.webp'
+import weCareLogo from '../logos/WeCare foundation.jpg'
+import youngLeadersNetworkLogo from '../logos/young_leaders_network_logo.jpg'
 
-const workPage = `${ourWorkSection}${coreValuesSection}`
-const onePageContent = `${aboutPage}${workPage}${programmesSection}${consultancySection}${leadershipPage}`
+const pageAssets: Record<string, string> = {
+  aboutElfImage,
+  atapLogo,
+  atbuLogo,
+  bwsaLogo,
+  childrensMentorshipImage,
+  communityImpactImage,
+  dwaLogo,
+  founderImage,
+  fpbLogo,
+  ithacLogo,
+  innovationSkillsImage,
+  literacyImage,
+  nascomsoftLogo,
+  publicSpeakingImage,
+  talentDevelopmentImage,
+  wakfLogo,
+  weCareLogo,
+  womensEmpowermentImage,
+  youngLeadersNetworkLogo,
+}
+
+const renderPage = (markup: string) => markup.replace(/\{\{asset:([A-Za-z0-9]+)\}\}/g, (_match, assetName: string) => {
+  const asset = pageAssets[assetName]
+  if (!asset) {
+    throw new Error(`Unknown page asset placeholder: ${assetName}`)
+  }
+  return asset
+})
+
+const workPage = `${renderPage(ourWorkSection)}${renderPage(coreValuesSection)}`
+const onePageContent = `${renderPage(aboutPage)}${workPage}${renderPage(programmesSection)}${renderPage(consultancySection)}${renderPage(leadershipPage)}`
 const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
 const currentPage = currentPath === '/donate'
-  ? donatePage
+  ? renderPage(donatePage)
   : currentPath === '/contact'
-  ? contactPage
+  ? renderPage(contactPage)
   : onePageContent
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <header class="site-header">

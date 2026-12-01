@@ -558,9 +558,8 @@ p {
 }
 
 .core-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -584,15 +583,13 @@ p {
 }
 
 .programme-quotes {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 12px;
 }
 
 .programme-quote {
-  flex: 0 1 calc((100% - 36px) / 4);
-  min-width: min(230px, 100%);
+  grid-column: span 2;
   display: flex;
   min-height: 180px;
   align-items: center;
@@ -727,9 +724,23 @@ p {
   --image-tile-height: 260px;
   --image-tile-panel-height: 0px;
 
-  flex: 0 1 calc((100% - 36px) / 4);
-  min-width: min(230px, 100%);
+  grid-column: span 2;
   min-height: 0;
+}
+
+.core-item:nth-child(5),
+.programme-quote:nth-child(5) {
+  grid-column: 2 / span 2;
+}
+
+.core-item:nth-child(6),
+.programme-quote:nth-child(6) {
+  grid-column: 4 / span 2;
+}
+
+.core-item:nth-child(7),
+.programme-quote:nth-child(7) {
+  grid-column: 6 / span 2;
 }
 
 .core-item .image-tile-copy {
@@ -851,7 +862,19 @@ p {
 
 .impact-copy h2 {
   max-width: 760px;
+  margin-bottom: 12px;
+}
+
+.impact-copy {
   margin-bottom: 36px;
+}
+
+.impact-copy-description {
+  max-width: 760px;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(16px, 1.15vw, 18px);
+  line-height: 1.8;
 }
 
 .impact-metrics {
@@ -1600,16 +1623,21 @@ p {
   }
 
   .programme-quotes {
-    gap: 12px;
-  }
-
-  .programme-quote {
-    flex-basis: calc((100% - 12px) / 2);
-    min-width: 0;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
   .core-grid {
-    gap: 12px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .core-item:nth-child(n),
+  .programme-quote:nth-child(n) {
+    grid-column: span 2;
+  }
+
+  .core-item:last-child,
+  .programme-quote:last-child {
+    grid-column: 3 / span 2;
   }
 
   .service-inquiry-pricing {
@@ -1825,6 +1853,21 @@ p {
   .image-tile {
     --image-tile-height: 200px;
     --image-tile-panel-height: 0px;
+  }
+
+  .core-grid,
+  .programme-quotes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .core-item:nth-child(n),
+  .programme-quote:nth-child(n) {
+    grid-column: span 2;
+  }
+
+  .core-item:last-child,
+  .programme-quote:last-child {
+    grid-column: 2 / span 2;
   }
 
   .core-item {
