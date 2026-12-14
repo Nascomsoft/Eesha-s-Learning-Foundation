@@ -62,13 +62,14 @@ const renderPage = (markup: string) => markup.replace(/\{\{asset:([A-Za-z0-9]+)\
 })
 
 const workPage = `${renderPage(ourWorkSection)}${renderPage(coreValuesSection)}`
-const onePageContent = `${renderPage(aboutPage)}${workPage}${renderPage(programmesSection)}${renderPage(consultancySection)}${renderPage(sessionsSection)}${renderPage(leadershipPage)}`
-const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
-const currentPage = currentPath === '/donate'
-  ? renderPage(donatePage)
-  : currentPath === '/contact'
-  ? renderPage(contactPage)
-  : onePageContent
+const onePageContent = `${renderPage(aboutPage)}${workPage}${renderPage(programmesSection)}${renderPage(consultancySection)}${renderPage(leadershipPage)}`
+export const pages = {
+  home: onePageContent,
+  donate: renderPage(donatePage),
+  contact: renderPage(contactPage),
+}
+
+export const mountSite = (pageContent: string) => {
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <header class="site-header">
     <a class="brand" href="/#home" aria-label="Eesha's Learning Foundation home">
@@ -85,13 +86,13 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       <a href="/#programmes">Programmes</a>
       <a href="/#consultancy">Consultancy &amp; Services</a>
       <a href="/#leadership">Our Leadership</a>
-      <a class="nav-donate" href="/donate">Donate</a>
-      <a class="nav-contact" href="/contact">Contact</a>
+      <a class="nav-donate" href="/donate/">Donate</a>
+      <a class="nav-contact" href="/contact/">Contact</a>
     </nav>
   </header>
 
   <main>
-    ${currentPage}
+    ${pageContent}
   </main>
 
   <footer class="site-footer">
@@ -231,3 +232,4 @@ siteNav.querySelectorAll('a').forEach((link) => {
 })
 
 document.querySelector('#current-year')!.textContent = String(new Date().getFullYear())
+}
