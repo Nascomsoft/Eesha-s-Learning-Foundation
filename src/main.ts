@@ -7,6 +7,7 @@ import donatePage from './donate.html?raw'
 import leadershipPage from './leadership.html?raw'
 import ourWorkSection from './ourWork.html?raw'
 import programmesSection from './programmes.html?raw'
+import sessionsSection from './sessions.html?raw'
 import aboutElfImage from '../Images/About ELF.webp'
 import childrensMentorshipImage from '../Images/childrensmentorship.webp'
 import communityImpactImage from '../Images/communitydevptandsocialimpact.jpg'
@@ -27,6 +28,7 @@ import nascomsoftLogo from '../logos/nascomsoft embeded logo.jpg'
 import wakfLogo from '../logos/WAKF logo.webp'
 import weCareLogo from '../logos/WeCare foundation.jpg'
 import youngLeadersNetworkLogo from '../logos/young_leaders_network_logo.jpg'
+import activitiesVideo from '../videos/activities at a glance.mp4'
 
 const pageAssets: Record<string, string> = {
   aboutElfImage,
@@ -48,6 +50,7 @@ const pageAssets: Record<string, string> = {
   weCareLogo,
   womensEmpowermentImage,
   youngLeadersNetworkLogo,
+  activitiesVideo,
 }
 
 const renderPage = (markup: string) => markup.replace(/\{\{asset:([A-Za-z0-9]+)\}\}/g, (_match, assetName: string) => {
@@ -59,7 +62,7 @@ const renderPage = (markup: string) => markup.replace(/\{\{asset:([A-Za-z0-9]+)\
 })
 
 const workPage = `${renderPage(ourWorkSection)}${renderPage(coreValuesSection)}`
-const onePageContent = `${renderPage(aboutPage)}${workPage}${renderPage(programmesSection)}${renderPage(consultancySection)}${renderPage(leadershipPage)}`
+const onePageContent = `${renderPage(aboutPage)}${workPage}${renderPage(programmesSection)}${renderPage(consultancySection)}${renderPage(sessionsSection)}${renderPage(leadershipPage)}`
 const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
 const currentPage = currentPath === '/donate'
   ? renderPage(donatePage)
@@ -135,6 +138,8 @@ const scrollRevealTargets = document.querySelectorAll<HTMLElement>([
   '.consultancy-section .section-heading-row > *',
   '.consultancy-card',
   '.consultancy-cta',
+  '.sessions-heading',
+  '.sessions-video',
   '.service-inquiry',
   '.leadership-heading',
   '.leadership-intro',
@@ -171,6 +176,25 @@ menuToggle.addEventListener('click', () => {
   menuToggle.setAttribute('aria-expanded', String(!isExpanded))
   menuToggle.setAttribute('aria-label', isExpanded ? 'Open navigation' : 'Close navigation')
   siteNav.classList.toggle('is-open', !isExpanded)
+})
+
+const sessionsVideo = document.querySelector<HTMLVideoElement>('#foundation-activities-video')
+const sessionsVideoContainer = sessionsVideo?.closest<HTMLElement>('.sessions-video')
+const sessionsPlayButton = document.querySelector<HTMLButtonElement>('.sessions-play-button')
+
+sessionsPlayButton?.addEventListener('click', async () => {
+  if (!sessionsVideo) return
+  sessionsVideo.muted = false
+  sessionsVideo.volume = 1
+  await sessionsVideo.play()
+})
+
+sessionsVideo?.addEventListener('play', () => {
+  sessionsVideoContainer?.classList.add('is-playing')
+})
+
+sessionsVideo?.addEventListener('pause', () => {
+  sessionsVideoContainer?.classList.remove('is-playing')
 })
 
 const donationTypeButtons = document.querySelectorAll<HTMLButtonElement>('.donation-type-button')
