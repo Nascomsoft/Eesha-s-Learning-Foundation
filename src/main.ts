@@ -62,7 +62,7 @@ const renderPage = (markup: string) => markup.replace(/\{\{asset:([A-Za-z0-9]+)\
 })
 
 const workPage = `${renderPage(ourWorkSection)}${renderPage(coreValuesSection)}`
-const onePageContent = `${renderPage(aboutPage)}${workPage}${renderPage(programmesSection)}${renderPage(consultancySection)}${renderPage(leadershipPage)}`
+const onePageContent = `${renderPage(aboutPage)}${workPage}${renderPage(programmesSection)}${renderPage(consultancySection)}${renderPage(sessionsSection)}${renderPage(leadershipPage)}`
 export const pages = {
   home: onePageContent,
   donate: renderPage(donatePage),
