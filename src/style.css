@@ -1011,6 +1011,12 @@ p {
   gap: 12px;
 }
 
+@media (min-width: 1293px) {
+  .values-grid > .value-tile:nth-child(6) {
+    grid-column-start: 2;
+  }
+}
+
 .value-tile {
   min-height: 140px;
   padding: 22px;
